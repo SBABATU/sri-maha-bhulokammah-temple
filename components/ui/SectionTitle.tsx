@@ -12,28 +12,29 @@ export default function SectionTitle({
 
       <h2
         className="
-          text-4xl
-          md:text-5xl
-          font-bold
-          text-[#0B3D91]
+        text-5xl
+        font-bold
+        text-[var(--primary)]
         "
       >
         {title}
       </h2>
 
       {subtitle && (
+
         <p
           className="
-            mt-5
-            text-lg
-            text-gray-600
-            max-w-3xl
-            mx-auto
+          mt-6
+          max-w-3xl
+          mx-auto
+          text-gray-600
           "
         >
           {subtitle}
         </p>
+
       )}
+
     </div>
   );
 }

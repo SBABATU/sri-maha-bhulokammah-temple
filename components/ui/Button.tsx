@@ -9,29 +9,20 @@ export default function Button({
   variant = "primary",
   className = "",
 }: ButtonProps) {
-  const styles = {
+  const variants = {
     primary:
-      "bg-[#0B3D91] hover:bg-blue-800 text-white",
+      "bg-[var(--primary)] text-white hover:opacity-90",
+
     secondary:
-      "bg-[#F28C28] hover:bg-orange-600 text-white",
+      "bg-[var(--secondary)] text-white hover:opacity-90",
+
     outline:
-      "border-2 border-[#0B3D91] text-[#0B3D91] hover:bg-[#0B3D91] hover:text-white",
+      "border-2 border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-white",
   };
 
   return (
     <button
-      className={`
-        px-8
-        py-3
-        rounded-xl
-        font-semibold
-        transition-all
-        duration-300
-        shadow-md
-        hover:shadow-xl
-        ${styles[variant]}
-        ${className}
-      `}
+      className={`px-8 py-3 rounded-xl font-semibold transition shadow-md ${variants[variant]} ${className}`}
     >
       {children}
     </button>

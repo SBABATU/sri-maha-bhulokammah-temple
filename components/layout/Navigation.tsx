@@ -1,90 +1,109 @@
+"use client";
+
+import Link from "next/link";
+import Image from "next/image";
+import { Menu, X } from "lucide-react";
+import { useState } from "react";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
+import Button from "@/components/ui/Button";
+import Container from "@/components/ui/Container";
+
+const menu = [
+  { name: "Home", href: "/" },
+  { name: "About", href: "/about" },
+  { name: "Committee", href: "/committee" },
+  { name: "Membership", href: "/membership" },
+  { name: "Gallery", href: "/gallery" },
+  { name: "Contact", href: "/contact" },
+];
+
 export default function Navigation() {
+  const [open, setOpen] = useState(false);
+
   return (
-    <header className="bg-[#0B3D91] text-white sticky top-0 z-50 shadow-lg">
-      <div>
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b shadow-sm">
+      <Container>
+        <div className="flex h-20 items-center justify-between">
 
-    <h1 className="font-bold text-2xl text-[#0B3D91]">
+          <Link href="/" className="flex items-center gap-3">
 
-        Sri Maha Bhulokammah
+            <Image
+              src="/images/logo/logo.png"
+              alt="Temple Logo"
+              width={60}
+              height={60}
+              priority
+            />
 
-    </h1>
+            <div>
 
-    <p className="text-xs text-gray-500">
+              <h1 className="text-xl font-bold text-[var(--primary)]">
+                Sri Maha Bhulokammah
+              </h1>
 
-        Selekoh • Bagan Datuk • Perak
+              <p className="text-xs text-gray-500">
+                Selekoh • Bagan Datuk • Perak
+              </p>
 
-    </p>
+            </div>
 
-</div>
+          </Link>
 
-<div className="hidden lg:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-8">
 
-    <nav className="flex gap-8">
+            {menu.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                className="font-medium text-gray-700 hover:text-[var(--primary)]"
+              >
+                {item.name}
+              </Link>
+            ))}
 
-        {menu.map((item) => (
+          </nav>
 
-            <a
-                key={item}
-                const menu = [
-                  { name: "Home", href: "/" },
-                  { name: "About", href: "/about" },
-                  { name: "Committee", href: "/committee" },
-                  { name: "Membership", href: "/membership" },
-                  { name: "Contact", href: "/contact" },
-                ];
-                className="
-                    font-medium
-                    text-gray-700
-                    hover:text-[#0B3D91]
-                    transition
-                "
-            >
-                {item}
-            </a>
+          <div className="hidden lg:flex items-center gap-4">
 
-        ))}
+            <LanguageSwitcher />
 
-    </nav>
+            <Button>
+              Become Member
+            </Button>
 
-    <LanguageSwitcher />
+          </div>
 
-</div>
+          <button
+            onClick={() => setOpen(!open)}
+            className="lg:hidden"
+          >
+            {open ? <X /> : <Menu />}
+          </button>
 
-<button
-    className="lg:hidden"
-    onClick={() => setMenuOpen(!menuOpen)}
->
-
-    ☰
-
-</button>
-
-        <div>
-          <h1 className="text-2xl font-bold">
-            Sri Maha Bhulokammah Alayamu
-          </h1>
-
-          <p className="text-xs opacity-80">
-            Selekoh • Bagan Datuk • Perak
-          </p>
         </div>
 
-        <nav className="hidden md:flex gap-8 text-sm font-medium">
+        {open && (
 
-          <a href="#" className="hover:text-yellow-300">Home</a>
+          <div className="border-t py-6 lg:hidden space-y-4">
 
-          <a href="#" className="hover:text-yellow-300">About</a>
+            {menu.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                className="block"
+                onClick={() => setOpen(false)}
+              >
+                {item.name}
+              </Link>
+            ))}
 
-          <a href="#" className="hover:text-yellow-300">Committee</a>
+            <LanguageSwitcher />
 
-          <a href="#" className="hover:text-yellow-300">Membership</a>
+          </div>
 
-          <a href="#" className="hover:text-yellow-300">Contact</a>
+        )}
 
-        </nav>
-
-      </div>
+      </Container>
     </header>
-  )
+  );
 }
