@@ -28,7 +28,7 @@ export default function Home() {
 
           <nav className="hidden md:flex gap-8">
 
-            <a href="#">Home</a>
+            <a href="#">Home </a>
 
             <a href="#">About</a>
 
